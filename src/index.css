@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* --------------------------------------------- */
+/* ✨ Sparkle Animation (optional)               */
+/* --------------------------------------------- */
+.sparkle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.6;
+  animation: sparkleBlink 1.5s infinite alternate;
+}
+
+@keyframes sparkleBlink {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* --------------------------------------------- */
+/* ✨ Gradient Text Shine                         */
+/* --------------------------------------------- */
+@keyframes text-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-text-shine {
+  background-size: 300%;
+  animation: text-shine 6s linear infinite;
+}
+
+/* --------------------------------------------- */
+/* ✨ Floating Stars Animation                    */
+/* --------------------------------------------- */
+@keyframes float-star {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 0.7; }
+}
+
+.star {
+  animation: float-star 4s ease-in-out infinite;
+}
+
+/* --------------------------------------------- */
+/* ✨ Moving Magical Background Aura              */
+/* --------------------------------------------- */
+@keyframes hero-cloud {
+  0% { transform: translate(-20px, 0px); }
+  50% { transform: translate(20px, -20px); }
+  100% { transform: translate(-20px, 0px); }
+}
+
+.animate-hero-cloud {
+  animation: hero-cloud 14s ease-in-out infinite;
+}
+
+/* --------------------------------------------- */
+/* ✨ Glow Behind Title                           */
+/* --------------------------------------------- */
+@keyframes glow-move {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+.animate-glow-move {
+  animation: glow-move 6s ease-in-out infinite;
+}
+
+
+/* SHOOTING STARS */
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 2.5s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(-200px) translateY(0) rotate(20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300px) translateY(150px) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* FLOATING BOOKS */
+.float-book {
+  animation: floatBook 6s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+@keyframes floatBook {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* FLOATING TURTLE */
+.float-turtle {
+  animation: floatTurtle 8s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+@keyframes floatTurtle {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(4deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* BUTTON SPARKLES */
+.sparkle-btn {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%);
+  filter: blur(20px);
+  animation: sparkleMove 4s infinite alternate;
+  opacity: 0.6;
+}
+
+@keyframes sparkleMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(10px, -10px); }
+}
+
+
+
+.perspective {
+  perspective: 1000px;
+}
+
+.transform-style-preserve {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.group:hover .group-hover\:rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+
+/* Page-turn smoothness */
+.group:hover .page-turn {
+  transform: rotateY(-40deg) !important;
+}
+
+
+
+
+/* Soft floating animation (book & turtle) */
+@keyframes float-soft {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+.animate-float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+/* Slow bounce for stars */
+@keyframes bounce-slow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 4s ease-in-out infinite;
+}
+
+/* Even slower bounce */
+.animate-bounce-slower {
+  animation: bounce-slow 6s ease-in-out infinite;
+}
+
+
+/* Floating bubble menu */
+.bubble-menu {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb6ff 0%, #b8c0ff 100%);
+  box-shadow: 0 0 18px rgba(255, 200, 255, 0.6);
+  color: white;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: float-bubble 4s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.bubble-menu:hover {
+  transform: scale(1.12);
+}
+.bubble-label {
+  position: absolute;
+  bottom: -25px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+
+/* Floating animation */
+@keyframes float-bubble {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
